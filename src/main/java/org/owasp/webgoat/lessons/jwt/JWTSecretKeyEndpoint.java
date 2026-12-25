@@ -34,8 +34,19 @@ public class JWTSecretKeyEndpoint implements AssignmentEndpoint {
   public static final String[] SECRETS = {
     "victory", "business", "available", "shipping", "washington"
   };
-  public static final String JWT_SECRET =
-      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);
+  // [FIX CWE-326] Випадковий ключ >=256 біт з оточення замість словникового слова.
+  public static final String JWT_SECRET = resolveJwtSecret();
+
+  private static String resolveJwtSecret() {
+    String env = System.getenv("WEBGOAT_JWT_SECRET");
+    if (env != null && !env.isBlank()) {
+      return TextCodec.BASE64.encode(env);
+    }
+    byte[] key = new byte[32];
+    new java.security.SecureRandom().nextBytes(key);
+    return TextCodec.BASE64.encode(
+        new String(key, java.nio.charset.StandardCharsets.ISO_8859_1));
+  }
   private static final String WEBGOAT_USER = "WebGoat";
   private static final List<String> expectedClaims =
       List.of("iss", "iat", "exp", "aud", "sub", "username", "Email", "Role");

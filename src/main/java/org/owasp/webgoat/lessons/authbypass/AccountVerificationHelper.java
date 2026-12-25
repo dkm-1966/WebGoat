@@ -55,26 +55,18 @@ public class AccountVerificationHelper {
   // end of cheating check ... the method below is the one of real interest. Can you find the flaw?
 
   public boolean verifyAccount(Integer userId, HashMap<String, String> submittedQuestions) {
-    // short circuit if no questions are submitted
-    if (submittedQuestions.entrySet().size() != secQuestionStore.get(verifyUserId).size()) {
+    // [FIX CWE-287/288] Перевіряємо САМЕ очікуваний набір питань і ВСІ відповіді,
+    // відхиляючи відсутні або невідомі поля (напр. secQuestion2/secQuestion3).
+    Map<String, String> expected = secQuestionStore.get(verifyUserId);
+    if (submittedQuestions.size() != expected.size()) {
       return false;
     }
-
-    if (submittedQuestions.containsKey("secQuestion0")
-        && !submittedQuestions
-            .get("secQuestion0")
-            .equals(secQuestionStore.get(verifyUserId).get("secQuestion0"))) {
-      return false;
+    for (Map.Entry<String, String> question : expected.entrySet()) {
+      String answer = submittedQuestions.get(question.getKey());
+      if (answer == null || !answer.equals(question.getValue())) {
+        return false;
+      }
     }
-
-    if (submittedQuestions.containsKey("secQuestion1")
-        && !submittedQuestions
-            .get("secQuestion1")
-            .equals(secQuestionStore.get(verifyUserId).get("secQuestion1"))) {
-      return false;
-    }
-
-    // else
     return true;
   }
 }

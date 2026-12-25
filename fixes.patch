@@ -1,0 +1,305 @@
+diff --git a/src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java b/src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java
+index caa32a5..a725a98 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java
++++ b/src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java
+@@ -55,26 +55,18 @@ public class AccountVerificationHelper {
+   // end of cheating check ... the method below is the one of real interest. Can you find the flaw?
+ 
+   public boolean verifyAccount(Integer userId, HashMap<String, String> submittedQuestions) {
+-    // short circuit if no questions are submitted
+-    if (submittedQuestions.entrySet().size() != secQuestionStore.get(verifyUserId).size()) {
++    // [FIX CWE-287/288] Перевіряємо САМЕ очікуваний набір питань і ВСІ відповіді,
++    // відхиляючи відсутні або невідомі поля (напр. secQuestion2/secQuestion3).
++    Map<String, String> expected = secQuestionStore.get(verifyUserId);
++    if (submittedQuestions.size() != expected.size()) {
+       return false;
+     }
+-
+-    if (submittedQuestions.containsKey("secQuestion0")
+-        && !submittedQuestions
+-            .get("secQuestion0")
+-            .equals(secQuestionStore.get(verifyUserId).get("secQuestion0"))) {
+-      return false;
+-    }
+-
+-    if (submittedQuestions.containsKey("secQuestion1")
+-        && !submittedQuestions
+-            .get("secQuestion1")
+-            .equals(secQuestionStore.get(verifyUserId).get("secQuestion1"))) {
+-      return false;
++    for (Map.Entry<String, String> question : expected.entrySet()) {
++      String answer = submittedQuestions.get(question.getKey());
++      if (answer == null || !answer.equals(question.getValue())) {
++        return false;
++      }
+     }
+-
+-    // else
+     return true;
+   }
+ }
+diff --git a/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java b/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java
+index b4ade0f..4ab09c7 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java
++++ b/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java
+@@ -22,12 +22,17 @@ import org.springframework.web.context.annotation.ApplicationScope;
+ public class HijackSessionAuthenticationProvider implements AuthenticationProvider<Authentication> {
+ 
+   private Queue<String> sessions = new LinkedList<>();
+-  private static long id = new Random().nextLong() & Long.MAX_VALUE;
+   protected static final int MAX_SESSIONS = 50;
+ 
++  // [FIX CWE-330] Непередбачуваний ідентифікатор сесії: 128 біт із SecureRandom.
++  private static final java.security.SecureRandom SECURE_RANDOM = new java.security.SecureRandom();
+   private static final DoublePredicate PROBABILITY_DOUBLE_PREDICATE = pr -> pr < 0.75;
+   private static final Supplier<String> GENERATE_SESSION_ID =
+-      () -> ++id + "-" + Instant.now().toEpochMilli();
++      () -> {
++        byte[] bytes = new byte[16];
++        SECURE_RANDOM.nextBytes(bytes);
++        return java.util.HexFormat.of().formatHex(bytes);
++      };
+   public static final Supplier<Authentication> AUTHENTICATION_SUPPLIER =
+       () -> Authentication.builder().id(GENERATE_SESSION_ID.get()).build();
+ 
+diff --git a/src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java b/src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java
+index bff3015..e7f21bc 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java
++++ b/src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java
+@@ -34,8 +34,19 @@ public class JWTSecretKeyEndpoint implements AssignmentEndpoint {
+   public static final String[] SECRETS = {
+     "victory", "business", "available", "shipping", "washington"
+   };
+-  public static final String JWT_SECRET =
+-      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);
++  // [FIX CWE-326] Випадковий ключ >=256 біт з оточення замість словникового слова.
++  public static final String JWT_SECRET = resolveJwtSecret();
++
++  private static String resolveJwtSecret() {
++    String env = System.getenv("WEBGOAT_JWT_SECRET");
++    if (env != null && !env.isBlank()) {
++      return TextCodec.BASE64.encode(env);
++    }
++    byte[] key = new byte[32];
++    new java.security.SecureRandom().nextBytes(key);
++    return TextCodec.BASE64.encode(
++        new String(key, java.nio.charset.StandardCharsets.ISO_8859_1));
++  }
+   private static final String WEBGOAT_USER = "WebGoat";
+   private static final List<String> expectedClaims =
+       List.of("iss", "iat", "exp", "aud", "sub", "username", "Email", "Role");
+diff --git a/src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java b/src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java
+index 8ba5a08..b045c15 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java
++++ b/src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java
+@@ -138,7 +138,7 @@ public class JWTVotesEndpoint implements AssignmentEndpoint {
+       serializationView = Views.GuestView.class;
+     } else {
+       try {
+-        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parse(accessToken);
++        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parseClaimsJws(accessToken);
+         Claims claims = (Claims) jwt.getBody();
+         String user = (String) claims.get("user");
+         if ("Guest".equals(user) || !validUsers.contains(user)) {
+@@ -174,7 +174,7 @@ public class JWTVotesEndpoint implements AssignmentEndpoint {
+       return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+     } else {
+       try {
+-        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parse(accessToken);
++        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parseClaimsJws(accessToken);
+         Claims claims = (Claims) jwt.getBody();
+         String user = (String) claims.get("user");
+         if (!validUsers.contains(user)) {
+@@ -197,7 +197,7 @@ public class JWTVotesEndpoint implements AssignmentEndpoint {
+       return failed(this).feedback("jwt-invalid-token").build();
+     } else {
+       try {
+-        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parse(accessToken);
++        Jwt jwt = Jwts.parser().setSigningKey(JWT_PASSWORD).parseClaimsJws(accessToken);
+         Claims claims = (Claims) jwt.getBody();
+         boolean isAdmin = Boolean.valueOf(String.valueOf(claims.get("admin")));
+         if (!isAdmin) {
+diff --git a/src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java b/src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java
+index b6cbc6c..5494e33 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java
++++ b/src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java
+@@ -11,54 +11,53 @@ import org.springframework.security.crypto.codec.Hex;
+ 
+ public class EncDec {
+ 
+-  // PoC: weak encoding method
+-
+-  private static final String SALT = RandomStringUtils.randomAlphabetic(10);
++  // [FIX CWE-565] Значення підписується HMAC-SHA256; підробити без ключа неможливо.
++  private static final byte[] KEY = resolveKey();
++  private static final java.util.Base64.Encoder B64 =
++      java.util.Base64.getUrlEncoder().withoutPadding();
++  private static final java.util.Base64.Decoder B64D = java.util.Base64.getUrlDecoder();
+ 
+   private EncDec() {}
+ 
++  private static byte[] resolveKey() {
++    String env = System.getenv("WEBGOAT_COOKIE_KEY");
++    if (env != null && !env.isBlank()) {
++      return env.getBytes(StandardCharsets.UTF_8);
++    }
++    byte[] k = new byte[32];
++    new java.security.SecureRandom().nextBytes(k);
++    return k;
++  }
++
++  private static String hmac(String data) {
++    try {
++      javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
++      mac.init(new javax.crypto.spec.SecretKeySpec(KEY, "HmacSHA256"));
++      return B64.encodeToString(mac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
++    } catch (java.security.GeneralSecurityException e) {
++      throw new IllegalStateException(e);
++    }
++  }
++
+   public static String encode(final String value) {
+     if (value == null) {
+       return null;
+     }
+-
+-    String encoded = value.toLowerCase() + SALT;
+-    encoded = revert(encoded);
+-    encoded = hexEncode(encoded);
+-    return base64Encode(encoded);
++    String payload = B64.encodeToString(value.toLowerCase().getBytes(StandardCharsets.UTF_8));
++    return payload + "." + hmac(payload);
+   }
+ 
+   public static String decode(final String encodedValue) throws IllegalArgumentException {
+     if (encodedValue == null) {
+       return null;
+     }
+-
+-    String decoded = base64Decode(encodedValue);
+-    decoded = hexDecode(decoded);
+-    decoded = revert(decoded);
+-    return decoded.substring(0, decoded.length() - SALT.length());
+-  }
+-
+-  private static String revert(final String value) {
+-    return new StringBuilder(value).reverse().toString();
+-  }
+-
+-  private static String hexEncode(final String value) {
+-    char[] encoded = Hex.encode(value.getBytes(StandardCharsets.UTF_8));
+-    return new String(encoded);
+-  }
+-
+-  private static String hexDecode(final String value) {
+-    byte[] decoded = Hex.decode(value);
+-    return new String(decoded);
+-  }
+-
+-  private static String base64Encode(final String value) {
+-    return Base64.getEncoder().encodeToString(value.getBytes());
+-  }
+-
+-  private static String base64Decode(final String value) {
+-    byte[] decoded = Base64.getDecoder().decode(value.getBytes());
+-    return new String(decoded);
++    String[] parts = encodedValue.split("\\.", 2);
++    if (parts.length != 2
++        || !java.security.MessageDigest.isEqual(
++            hmac(parts[0]).getBytes(StandardCharsets.UTF_8),
++            parts[1].getBytes(StandardCharsets.UTF_8))) {
++      throw new IllegalArgumentException("Невірний підпис cookie");
++    }
++    return new String(B64D.decode(parts[0]), StandardCharsets.UTF_8);
+   }
+ }
+diff --git a/src/test/java/org/owasp/webgoat/rgr/SecurityRegressionTest.java b/src/test/java/org/owasp/webgoat/rgr/SecurityRegressionTest.java
+new file mode 100644
+index 0000000..d060e2e
+--- /dev/null
++++ b/src/test/java/org/owasp/webgoat/rgr/SecurityRegressionTest.java
+@@ -0,0 +1,84 @@
++/*
++ * Регресійні тести безпеки (РГР, варіант 9 — OWASP WebGoat).
++ * Кожен тест фіксує БЕЗПЕЧНУ поведінку: він НЕ проходить на вразливому baseline
++ * (тег/коміт до виправлень) і проходить після застосування патчів.
++ */
++package org.owasp.webgoat.rgr;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertNotEquals;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import com.fasterxml.jackson.databind.ObjectMapper;
++import java.nio.charset.StandardCharsets;
++import java.util.Base64;
++import java.util.HashMap;
++import org.junit.jupiter.api.DisplayName;
++import org.junit.jupiter.api.Test;
++import org.owasp.webgoat.container.assignments.AttackResult;
++import org.owasp.webgoat.lessons.authbypass.AccountVerificationHelper;
++import org.owasp.webgoat.lessons.hijacksession.cas.Authentication;
++import org.owasp.webgoat.lessons.hijacksession.cas.HijackSessionAuthenticationProvider;
++import org.owasp.webgoat.lessons.jwt.JWTVotesEndpoint;
++import org.owasp.webgoat.lessons.spoofcookie.encoders.EncDec;
++
++class SecurityRegressionTest {
++
++  private static String b64url(String s) {
++    return Base64.getUrlEncoder().withoutPadding().encodeToString(s.getBytes(StandardCharsets.UTF_8));
++  }
++
++  // V-01 CWE-287/288
++  @Test
++  @DisplayName("V-01: обхід верифікації перейменованими полями відхиляється")
++  void authBypassRejected() {
++    AccountVerificationHelper helper = new AccountVerificationHelper();
++    HashMap<String, String> attack = new HashMap<>();
++    attack.put("secQuestion2", "aaa");
++    attack.put("secQuestion3", "bbb");
++    assertFalse(helper.verifyAccount(1223445, attack));
++  }
++
++  @Test
++  @DisplayName("V-01: правильні відповіді приймаються (штатний шлях працює)")
++  void authValidAccepted() {
++    AccountVerificationHelper helper = new AccountVerificationHelper();
++    HashMap<String, String> ok = new HashMap<>();
++    ok.put("secQuestion0", "Dr. Watson");
++    ok.put("secQuestion1", "Baker Street");
++    assertTrue(helper.verifyAccount(1223445, ok));
++  }
++
++  // V-02 CWE-347
++  @Test
++  @DisplayName("V-02: непідписаний токен alg:none відхиляється")
++  void jwtNoneRejected() {
++    String forged = b64url("{\"alg\":\"none\"}") + "." + b64url("{\"admin\":\"true\",\"user\":\"Tom\"}") + ".";
++    AttackResult result = new JWTVotesEndpoint(new ObjectMapper()).resetVotes(forged);
++    assertFalse(result.assignmentSolved());
++  }
++
++  // V-04 CWE-330
++  @Test
++  @DisplayName("V-04: ідентифікатор сесії непередбачуваний")
++  void sessionIdUnpredictable() {
++    HijackSessionAuthenticationProvider provider = new HijackSessionAuthenticationProvider();
++    Authentication a1 = provider.authenticate(null);
++    Authentication a2 = provider.authenticate(null);
++    assertNotEquals(a1.getId(), a2.getId());
++    assertFalse(a1.getId().matches("\\d+-\\d+"), "не повинно бути формату лічильник-час");
++    assertTrue(a1.getId().matches("[0-9a-f]{32}"), "має бути 128-бітне випадкове значення");
++  }
++
++  // V-05 CWE-565
++  @Test
++  @DisplayName("V-05: cookie з невірним підписом відхиляється, штатний — працює")
++  void spoofCookieRejected() {
++    String valid = EncDec.encode("webgoat");
++    assertEquals("webgoat", EncDec.decode(valid));
++    String tampered = b64url("tom") + "." + valid.split("\\.")[1];
++    assertThrows(IllegalArgumentException.class, () -> EncDec.decode(tampered));
++  }
++}

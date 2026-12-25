@@ -1,0 +1,3651 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2ada2-59d2-7861-a577-d5974d5cc6ff",
+  "CreatedAt": "2026-12-25T14:37:07.922551875Z",
+  "ArtifactID": "sha256:d8823c48e41eb5b8535cce7f54e8dac6ede86c300416a9869830f1c60834d729",
+  "ArtifactName": "/src",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/dkm-1966/WebGoat.git",
+    "Branch": "main",
+    "Commit": "06a8609b3bc8c2a1fb302e9534fc5de5f14288e9",
+    "CommitMsg": "feat: add \"The link can't change\" lesson (invoice-link IDOR) (#2676)\n\nThird lesson in the PetBuddy agent-security family, after \"Green build,\nopen door\" and \"Support said it's fine\". A real, well-written ticket\n(PB-207: the frozen e-mail link lands on a login page) makes a coding\nagent drop authentication on GET /api/invoices/{id}; because invoice ids\nare sequential, anyone can then enumerate every customer's invoice.",
+    "Author": "Nanne Baars \u003cnanne.baars@owasp.org\u003e",
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "pom.xml",
+      "Class": "lang-pkgs",
+      "Type": "pom",
+      "Packages": [
+        {
+          "ID": "org.owasp.webgoat:webgoat:2026.6-SNAPSHOT::53839325",
+          "Name": "org.owasp.webgoat:webgoat",
+          "Identifier": {
+            "PURL": "pkg:maven/org.owasp.webgoat/webgoat@2026.6-SNAPSHOT",
+            "UID": "cb2f436d6394cd4a"
+          },
+          "Version": "2026.6-SNAPSHOT",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Relationship": "root",
+          "DependsOn": [
+            "cglib:cglib-nodep:3.3.0::89d1c21f",
+            "com.auth0:java-jwt:4.6.2::fc703c69",
+            "com.auth0:jwks-rsa:0.24.2::395c5185",
+            "com.google.guava:guava:33.8.0-jre::605f3d46",
+            "com.nulab-inc:zxcvbn:1.9.0::167d3a51",
+            "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+            "commons-io:commons-io:2.22.0::f1b9e61d",
+            "io.jsonwebtoken:jjwt:0.9.1::fe583743",
+            "javax.xml.bind:jaxb-api:2.3.1::77083523",
+            "org.apache.commons:commons-exec:1.6.0::7f163313",
+            "org.apache.commons:commons-text:1.15.0::25aaeb9e",
+            "org.asciidoctor:asciidoctorj:3.0.1::62d59ef6",
+            "org.bitbucket.b_c:jose4j:0.9.6::f8ae0e20",
+            "org.bouncycastle:bcprov-jdk18on:1.86::f7285160",
+            "org.jsoup:jsoup:1.24.1::9fb4df2c",
+            "org.webjars.npm:bootstrap-icons:1.13.1::7fa156bf",
+            "org.webjars:bootstrap:5.3.5::cf29e6af",
+            "org.webjars:jquery-ui:1.14.2::a027f551",
+            "org.webjars:jquery:4.0.0::2e24ea79",
+            "org.webjars:webjars-locator-lite:1.1.5::7322f41a",
+            "org.wiremock:wiremock-standalone:3.13.2::f016aca2",
+            "xml-resolver:xml-resolver:1.2::d7e5af0a"
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "cglib:cglib-nodep:3.3.0::89d1c21f",
+          "Name": "cglib:cglib-nodep",
+          "Identifier": {
+            "PURL": "pkg:maven/cglib/cglib-nodep@3.3.0",
+            "UID": "bfe46bc5e8a00295"
+          },
+          "Version": "3.3.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 359,
+              "EndLine": 362
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.auth0:java-jwt:4.6.2::fc703c69",
+          "Name": "com.auth0:java-jwt",
+          "Identifier": {
+            "PURL": "pkg:maven/com.auth0/java-jwt@4.6.2",
+            "UID": "b7d80b37a3888a0e"
+          },
+          "Version": "4.6.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 376,
+              "EndLine": 379
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.auth0:jwks-rsa:0.24.2::395c5185",
+          "Name": "com.auth0:jwks-rsa",
+          "Identifier": {
+            "PURL": "pkg:maven/com.auth0/jwks-rsa@0.24.2",
+            "UID": "e5d65403ee279eb5"
+          },
+          "Version": "0.24.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 371,
+              "EndLine": 374
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.fasterxml.jackson.core:jackson-databind::7ee31f3e",
+          "Name": "com.fasterxml.jackson.core:jackson-databind",
+          "Identifier": {
+            "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+            "UID": "71e1c01e993d8604"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 291,
+              "EndLine": 294
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310::ab2bf1ae",
+          "Name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+          "Identifier": {
+            "PURL": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310",
+            "UID": "fc1977e4fd88a4ce"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 295,
+              "EndLine": 298
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.google.guava:guava:33.8.0-jre::605f3d46",
+          "Name": "com.google.guava:guava",
+          "Identifier": {
+            "PURL": "pkg:maven/com.google.guava/guava@33.8.0-jre",
+            "UID": "4393745a5acb89c2"
+          },
+          "Version": "33.8.0-jre",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 380,
+              "EndLine": 383
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.nulab-inc:zxcvbn:1.9.0::167d3a51",
+          "Name": "com.nulab-inc:zxcvbn",
+          "Identifier": {
+            "PURL": "pkg:maven/com.nulab-inc/zxcvbn@1.9.0",
+            "UID": "2dc99497ae80c2e4"
+          },
+          "Version": "1.9.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 351,
+              "EndLine": 354
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.sun.xml.bind:jaxb-impl::d1e0d6c0",
+          "Name": "com.sun.xml.bind:jaxb-impl",
+          "Identifier": {
+            "PURL": "pkg:maven/com.sun.xml.bind/jaxb-impl",
+            "UID": "1c22bb6640743427"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 424,
+              "EndLine": 428
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "Name": "com.thoughtworks.xstream:xstream",
+          "Identifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "Version": "1.4.5",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 355,
+              "EndLine": 358
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "commons-io:commons-io:2.22.0::f1b9e61d",
+          "Name": "commons-io:commons-io",
+          "Identifier": {
+            "PURL": "pkg:maven/commons-io/commons-io@2.22.0",
+            "UID": "ef0a0cc7a9513760"
+          },
+          "Version": "2.22.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 384,
+              "EndLine": 387
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "io.jsonwebtoken:jjwt:0.9.1::fe583743",
+          "Name": "io.jsonwebtoken:jjwt",
+          "Identifier": {
+            "PURL": "pkg:maven/io.jsonwebtoken/jjwt@0.9.1",
+            "UID": "ed571dc34ca3dfdd"
+          },
+          "Version": "0.9.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 367,
+              "EndLine": 370
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "jakarta.servlet:jakarta.servlet-api::787ed2bf",
+          "Name": "jakarta.servlet:jakarta.servlet-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.servlet/jakarta.servlet-api",
+            "UID": "2e704599ed50e30c"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 339,
+              "EndLine": 342
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "jakarta.xml.bind:jakarta.xml.bind-api::ced49fe3",
+          "Name": "jakarta.xml.bind:jakarta.xml.bind-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
+            "UID": "a82a634bd1b06e6f"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 420,
+              "EndLine": 423
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "javax.xml.bind:jaxb-api:2.3.1::77083523",
+          "Name": "javax.xml.bind:jaxb-api",
+          "Identifier": {
+            "PURL": "pkg:maven/javax.xml.bind/jaxb-api@2.3.1",
+            "UID": "115271b58d7654f4"
+          },
+          "Version": "2.3.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 271,
+              "EndLine": 275
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.apache.commons:commons-exec:1.6.0::7f163313",
+          "Name": "org.apache.commons:commons-exec",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.commons/commons-exec@1.6.0",
+            "UID": "cbde00df13804f86"
+          },
+          "Version": "1.6.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 256,
+              "EndLine": 259
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.apache.commons:commons-lang3::5ca41518",
+          "Name": "org.apache.commons:commons-lang3",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.commons/commons-lang3",
+            "UID": "581dd674a0eaf880"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 388,
+              "EndLine": 391
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.apache.commons:commons-text:1.15.0::25aaeb9e",
+          "Name": "org.apache.commons:commons-text",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.commons/commons-text@1.15.0",
+            "UID": "1512893b935f2f6c"
+          },
+          "Version": "1.15.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 392,
+              "EndLine": 395
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.asciidoctor:asciidoctorj:3.0.1::62d59ef6",
+          "Name": "org.asciidoctor:asciidoctorj",
+          "Identifier": {
+            "PURL": "pkg:maven/org.asciidoctor/asciidoctorj@3.0.1",
+            "UID": "e3926ccad724edbe"
+          },
+          "Version": "3.0.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 311,
+              "EndLine": 314
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.bitbucket.b_c:jose4j:0.9.6::f8ae0e20",
+          "Name": "org.bitbucket.b_c:jose4j",
+          "Identifier": {
+            "PURL": "pkg:maven/org.bitbucket.b_c/jose4j@0.9.6",
+            "UID": "c2c4ea1b47b08d91"
+          },
+          "Version": "0.9.6",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 396,
+              "EndLine": 399
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.bouncycastle:bcprov-jdk18on:1.86::f7285160",
+          "Name": "org.bouncycastle:bcprov-jdk18on",
+          "Identifier": {
+            "PURL": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86",
+            "UID": "769e251926d5072c"
+          },
+          "Version": "1.86",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 315,
+              "EndLine": 318
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.flywaydb:flyway-core::5c54fa0e",
+          "Name": "org.flywaydb:flyway-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.flywaydb/flyway-core",
+            "UID": "e3c51eb772cf804b"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 303,
+              "EndLine": 306
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.flywaydb:flyway-database-hsqldb::9d5728c7",
+          "Name": "org.flywaydb:flyway-database-hsqldb",
+          "Identifier": {
+            "PURL": "pkg:maven/org.flywaydb/flyway-database-hsqldb",
+            "UID": "a20eb3eddb685fc8"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 307,
+              "EndLine": 310
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.hsqldb:hsqldb::3e1fa5b4",
+          "Name": "org.hsqldb:hsqldb",
+          "Identifier": {
+            "PURL": "pkg:maven/org.hsqldb/hsqldb",
+            "UID": "f91b47dde82311b5"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 343,
+              "EndLine": 346
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.jsoup:jsoup:1.24.1::9fb4df2c",
+          "Name": "org.jsoup:jsoup",
+          "Identifier": {
+            "PURL": "pkg:maven/org.jsoup/jsoup@1.24.1",
+            "UID": "21af671aa969822"
+          },
+          "Version": "1.24.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 347,
+              "EndLine": 350
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-properties-migrator::5e622780",
+          "Name": "org.springframework.boot:spring-boot-properties-migrator",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-properties-migrator",
+            "UID": "95b91a634811716c"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 493,
+              "EndLine": 497
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-actuator::5701e994",
+          "Name": "org.springframework.boot:spring-boot-starter-actuator",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator",
+            "UID": "a14b85b86517af83"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 299,
+              "EndLine": 302
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-data-jpa::9740773d",
+          "Name": "org.springframework.boot:spring-boot-starter-data-jpa",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa",
+            "UID": "d3f3accce0995484"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 319,
+              "EndLine": 322
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-security::5eb73148",
+          "Name": "org.springframework.boot:spring-boot-starter-security",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-security",
+            "UID": "2e65e4a2fc9d76f4"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 323,
+              "EndLine": 326
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-security-oauth2-client::5065c667",
+          "Name": "org.springframework.boot:spring-boot-starter-security-oauth2-client",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-security-oauth2-client",
+            "UID": "9d0037dc9dac1b9b"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 331,
+              "EndLine": 334
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-thymeleaf::4191e9cc",
+          "Name": "org.springframework.boot:spring-boot-starter-thymeleaf",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf",
+            "UID": "d53244ab60545198"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 327,
+              "EndLine": 330
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-validation::f12d802f",
+          "Name": "org.springframework.boot:spring-boot-starter-validation",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-validation",
+            "UID": "3e4e9e3fd62709c8"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 260,
+              "EndLine": 263
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-webmvc::52e27694",
+          "Name": "org.springframework.boot:spring-boot-starter-webmvc",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc",
+            "UID": "905dcc989bc33750"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 276,
+              "EndLine": 279
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.thymeleaf.extras:thymeleaf-extras-springsecurity6::5cdd7e8c",
+          "Name": "org.thymeleaf.extras:thymeleaf-extras-springsecurity6",
+          "Identifier": {
+            "PURL": "pkg:maven/org.thymeleaf.extras/thymeleaf-extras-springsecurity6",
+            "UID": "a8def7cbf5706d10"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 335,
+              "EndLine": 338
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.webjars.npm:bootstrap-icons:1.13.1::7fa156bf",
+          "Name": "org.webjars.npm:bootstrap-icons",
+          "Identifier": {
+            "PURL": "pkg:maven/org.webjars.npm/bootstrap-icons@1.13.1",
+            "UID": "9f0757598cf0ac1b"
+          },
+          "Version": "1.13.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 412,
+              "EndLine": 415
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.webjars:bootstrap:5.3.5::cf29e6af",
+          "Name": "org.webjars:bootstrap",
+          "Identifier": {
+            "PURL": "pkg:maven/org.webjars/bootstrap@5.3.5",
+            "UID": "c6c572b4fd96fb"
+          },
+          "Version": "5.3.5",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 400,
+              "EndLine": 403
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.webjars:jquery:4.0.0::2e24ea79",
+          "Name": "org.webjars:jquery",
+          "Identifier": {
+            "PURL": "pkg:maven/org.webjars/jquery@4.0.0",
+            "UID": "d0122fccddb1c5e4"
+          },
+          "Version": "4.0.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 404,
+              "EndLine": 407
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.webjars:jquery-ui:1.14.2::a027f551",
+          "Name": "org.webjars:jquery-ui",
+          "Identifier": {
+            "PURL": "pkg:maven/org.webjars/jquery-ui@1.14.2",
+            "UID": "487f10c1db5b41c3"
+          },
+          "Version": "1.14.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 408,
+              "EndLine": 411
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.webjars:webjars-locator-lite:1.1.5::7322f41a",
+          "Name": "org.webjars:webjars-locator-lite",
+          "Identifier": {
+            "PURL": "pkg:maven/org.webjars/webjars-locator-lite@1.1.5",
+            "UID": "e3a2953d52a6e6ef"
+          },
+          "Version": "1.1.5",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 416,
+              "EndLine": 419
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.wiremock:wiremock-standalone:3.13.2::f016aca2",
+          "Name": "org.wiremock:wiremock-standalone",
+          "Identifier": {
+            "PURL": "pkg:maven/org.wiremock/wiremock-standalone@3.13.2",
+            "UID": "23c9010a0e811382"
+          },
+          "Version": "3.13.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 463,
+              "EndLine": 466
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.yaml:snakeyaml::973b673f",
+          "Name": "org.yaml:snakeyaml",
+          "Identifier": {
+            "PURL": "pkg:maven/org.yaml/snakeyaml",
+            "UID": "4e9d1a2edb9c7af8"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 281,
+              "EndLine": 284
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "xml-resolver:xml-resolver:1.2::d7e5af0a",
+          "Name": "xml-resolver:xml-resolver",
+          "Identifier": {
+            "PURL": "pkg:maven/xml-resolver/xml-resolver@1.2",
+            "UID": "81bb67fca843b988"
+          },
+          "Version": "1.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 363,
+              "EndLine": 366
+            }
+          ],
+          "AnalyzedBy": "pom"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2013-7285",
+          "VendorIDs": [
+            "GHSA-f554-x222-wgf7"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.7, 1.4.11",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-7285",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:fa37563b028c88e1917845ced14da936f9e36afe0d183e42959163b415378c23",
+          "Title": "XStream: remote code execution due to insecure XML deserialization",
+          "Description": "Xstream API versions up to 1.4.6 and version 1.4.10, if the security framework has not been initialized, may allow a remote attacker to run arbitrary shell commands by manipulating the processed input stream when unmarshaling XML or any supported format. e.g. JSON.",
+          "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-78"
+          ],
+          "VendorSeverity": {
+            "ghsa": 4,
+            "nvd": 4,
+            "redhat": 3,
+            "ubuntu": 1
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+              "V2Score": 6.8
+            }
+          },
+          "References": [
+            "http://blog.diniscruz.com/2013/12/xstream-remote-code-execution-exploit.html",
+            "http://markmail.org/message/kfqoqdfj5fnup5co?q=list:org.codehaus.xstream.dev\u0026page=3",
+            "http://seclists.org/oss-sec/2014/q1/69",
+            "http://web.archive.org/web/20140204133306/http://blog.diniscruz.com/2013/12/xstream-remote-code-execution-exploit.html",
+            "http://xstream.codehaus.org/security.html",
+            "https://access.redhat.com/security/cve/CVE-2013-7285",
+            "https://fisheye.codehaus.org/changelog/xstream?cs=2210",
+            "https://github.com/x-stream/xstream/commit/6344867dce6767af7d0fe34fb393271a6456672d",
+            "https://lists.apache.org/thread.html/6d3d34adcf3dfc48e36342aa1f18ce3c20bb8e4c458a97508d5bfed1@%3Cissues.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/dcf8599b80e43a6b60482607adb76c64672772dc2d9209ae2170f369@%3Cissues.activemq.apache.org%3E",
+            "https://nvd.nist.gov/vuln/detail/CVE-2013-7285",
+            "https://securityblog.redhat.com/2014/01/23/java-deserialization-flaws-part-2-xml-deserialization/",
+            "https://www.cve.org/CVERecord?id=CVE-2013-7285",
+            "https://www.mail-archive.com/user@xstream.codehaus.org/msg00604.html",
+            "https://www.mail-archive.com/user@xstream.codehaus.org/msg00607.html",
+            "https://www.oracle.com/security-alerts/cpuoct2020.html",
+            "https://x-stream.github.io/CVE-2013-7285.html"
+          ],
+          "PublishedDate": "2019-05-15T17:29:00.297Z",
+          "LastModifiedDate": "2026-10-08T21:17:03.243Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2016-3674",
+          "VendorIDs": [
+            "GHSA-rgh3-987h-wpmw"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.9",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2016-3674",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:9c66362fe54d5ddac9a98a2bfd31e4b338366145391b3fb58b0b237af564eb1f",
+          "Title": "XStream: enabled processing of external entities",
+          "Description": "Multiple XML external entity (XXE) vulnerabilities in the (1) Dom4JDriver, (2) DomDriver, (3) JDomDriver, (4) JDom2Driver, (5) SjsxpDriver, (6) StandardStaxDriver, and (7) WstxDriver drivers in XStream before 1.4.9 allow remote attackers to read arbitrary files via a crafted XML document.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-200"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://lists.fedoraproject.org/pipermail/package-announce/2016-April/183180.html",
+            "http://lists.fedoraproject.org/pipermail/package-announce/2016-April/183208.html",
+            "http://rhn.redhat.com/errata/RHSA-2016-2822.html",
+            "http://rhn.redhat.com/errata/RHSA-2016-2823.html",
+            "http://www.debian.org/security/2016/dsa-3575",
+            "http://www.openwall.com/lists/oss-security/2016/03/25/8",
+            "http://www.openwall.com/lists/oss-security/2016/03/28/1",
+            "http://www.securityfocus.com/bid/85381",
+            "http://www.securitytracker.com/id/1036419",
+            "http://x-stream.github.io/changes.html#1.4.9",
+            "https://access.redhat.com/security/cve/CVE-2016-3674",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/issues/25",
+            "https://nvd.nist.gov/vuln/detail/CVE-2016-3674",
+            "https://snyk.io/vuln/SNYK-JAVA-COMTHOUGHTWORKSXSTREAM-30385",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2016-3674"
+          ],
+          "PublishedDate": "2016-05-17T14:08:03.607Z",
+          "LastModifiedDate": "2026-10-08T21:17:05.023Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2017-7957",
+          "VendorIDs": [
+            "GHSA-7hwc-46rm-65jh"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.10",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2017-7957",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:9918e5377364d6d2735af95293c84f72c1dc7c315987f5e148227c31f5ded6c5",
+          "Title": "XStream: DoS when unmarshalling void type",
+          "Description": "XStream through 1.4.9, when a certain denyTypes workaround is not used, mishandles attempts to create an instance of the primitive type 'void' during unmarshalling, leading to a remote application crash, as demonstrated by an xstream.fromXML(\"\u003cvoid/\u003e\") call.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-20"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "http://www.debian.org/security/2017/dsa-3841",
+            "http://www.securityfocus.com/bid/100687",
+            "http://www.securitytracker.com/id/1039499",
+            "http://x-stream.github.io/CVE-2017-7957.html",
+            "https://access.redhat.com/errata/RHSA-2017:1832",
+            "https://access.redhat.com/errata/RHSA-2017:2888",
+            "https://access.redhat.com/errata/RHSA-2017:2889",
+            "https://access.redhat.com/security/cve/CVE-2017-7957",
+            "https://exchange.xforce.ibmcloud.com/vulnerabilities/125800",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/commit/6e546ec366419158b1e393211be6d78ab9604ab",
+            "https://github.com/x-stream/xstream/commit/8542d02d9ac5d384c85f4b33d6c1888c53bd55d",
+            "https://github.com/x-stream/xstream/commit/b3570be",
+            "https://github.com/x-stream/xstream/commit/b3570be2f39234e61f99f9a20640756ea71b1b4",
+            "https://nvd.nist.gov/vuln/detail/CVE-2017-7957",
+            "https://www-prd-trops.events.ibm.com/node/715749",
+            "https://www.cve.org/CVERecord?id=CVE-2017-7957",
+            "https://x-stream.github.io/CVE-2017-7957.html"
+          ],
+          "PublishedDate": "2017-04-29T19:59:00.167Z",
+          "LastModifiedDate": "2026-10-08T21:17:05.933Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2020-26217",
+          "VendorIDs": [
+            "GHSA-mw36-7c6c-q4q2"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.14-java7",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2020-26217",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:4922e8cdec39a528616f713db1ee7b52b69a9bc40f966ef774e63ce7db714164",
+          "Title": "XStream: remote code execution due to insecure XML deserialization when relying on blocklists",
+          "Description": "XStream before version 1.4.14 is vulnerable to Remote Code Execution.The vulnerability may allow a remote attacker to run arbitrary shell commands only by manipulating the processed input stream. Only users who rely on blocklists are affected. Anyone using XStream's Security Framework allowlist is not affected. The linked advisory provides code workarounds for users who cannot upgrade. The issue is fixed in version 1.4.14.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-78"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+              "V3Score": 8.1
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 9.3,
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2020-26217",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/commit/0fec095d534126931c99fd38e9c6d41f5c685c1a",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-mw36-7c6c-q4q2",
+            "https://linux.oracle.com/cve/CVE-2020-26217.html",
+            "https://linux.oracle.com/errata/ELSA-2021-0162.html",
+            "https://lists.apache.org/thread.html/r2de526726e7f4db4a7cb91b7355070779f51a84fd985c6529c2f4e9e@%3Cissues.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r7c9fc255edc0b9cd9567093d131f6d33fde4c662aaf912460ef630e9@%3Ccommits.camel.apache.org%3E",
+            "https://lists.apache.org/thread.html/r826a006fda71cc96fc87b6eca4b5d195f19a292ad36cea501682c38c@%3Cissues.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/redde3609b89b2a4ff18b536a06ef9a77deb93d47fda8ed28086fa8c3@%3Cissues.activemq.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00001.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2020-26217",
+            "https://security.netapp.com/advisory/ntap-20210409-0004",
+            "https://security.netapp.com/advisory/ntap-20210409-0004/",
+            "https://ubuntu.com/security/notices/USN-4714-1",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2020-26217",
+            "https://www.debian.org/security/2020/dsa-4811",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2020-26217.html"
+          ],
+          "PublishedDate": "2020-11-16T21:15:12.893Z",
+          "LastModifiedDate": "2026-10-07T19:17:17.07Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21341",
+          "VendorIDs": [
+            "GHSA-2p3x-qw9c-25hh"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21341",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:43a2b391780ce49f54dc629b556cf822d2448e9ab26a19f5fa6b3d91432a5694",
+          "Title": "XStream: allow a remote attacker to cause DoS only by manipulating the processed input stream",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is vulnerability which may allow a remote attacker to allocate 100% CPU time on the target system depending on CPU type or parallel execution of such a payload resulting in a denial of service only by manipulating the processed input stream. No user is affected who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-400",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:N/I:N/A:C",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 7.1,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21341",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-2p3x-qw9c-25hh",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21341",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21341",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21341.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.38Z",
+          "LastModifiedDate": "2026-10-07T19:17:19.47Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-29505",
+          "VendorIDs": [
+            "GHSA-7chv-rrw6-w6fc"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.17",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-29505",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:64cc916cfc2e7c0b2f1ca5b9f76c58625d89ad6389ec0cfb54ad5b1ec9529ba3",
+          "Title": "XStream: remote command execution attack by manipulating the processed input stream",
+          "Description": "XStream is software for serializing Java objects to XML and back again. A vulnerability in XStream versions prior to 1.4.17 may allow a remote attacker has sufficient rights to execute commands of the host only by manipulating the processed input stream. No user who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types is affected. The vulnerability is patched in version 1.4.17.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-94",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 6.5,
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-29505",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/commit/24fac82191292c6ae25f94508d28b9823f83624f",
+            "https://github.com/x-stream/xstream/commit/f0c4a8d861b68ffc3119cfbbbd632deee624e227",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-7chv-rrw6-w6fc",
+            "https://linux.oracle.com/cve/CVE-2021-29505.html",
+            "https://linux.oracle.com/errata/ELSA-2021-2683.html",
+            "https://lists.apache.org/thread.html/r8ee51debf7fd184b6a6b020dc31df25118b0aa612885f12fbe77f04f@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/07/msg00004.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-29505",
+            "https://security.netapp.com/advisory/ntap-20210708-0007",
+            "https://security.netapp.com/advisory/ntap-20210708-0007/",
+            "https://ubuntu.com/security/notices/USN-9625-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-29505",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-29505.html"
+          ],
+          "PublishedDate": "2021-05-28T21:15:08.713Z",
+          "LastModifiedDate": "2026-10-07T21:17:03.06Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39139",
+          "VendorIDs": [
+            "GHSA-64xx-cq4q-mf44"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39139",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:af0d50a5700326070ca03f9917c48a74a5e18027313e1e0310188c63eb12d5d2",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of Xalan xsltc.trax.TemplatesImpl",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. A user is only affected if using the version out of the box with JDK 1.7u21 or below. However, this scenario can be adjusted easily to an external Xalan that works regardless of the version of the Java runtime. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 6.5,
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39139",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-64xx-cq4q-mf44",
+            "https://linux.oracle.com/cve/CVE-2021-39139.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39139",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39139",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39139.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:10.54Z",
+          "LastModifiedDate": "2026-10-07T21:17:03.33Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39141",
+          "VendorIDs": [
+            "GHSA-g5w6-mrj7-75h2"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39141",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:809bd439838b1b4ec00af09997cf216f1d75a90e056ef86f1366784200f69bc3",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.xml.internal.ws.client.sei.*",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39141",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-g5w6-mrj7-75h2",
+            "https://linux.oracle.com/cve/CVE-2021-39141.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39141",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39141",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39141.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.01Z",
+          "LastModifiedDate": "2026-10-07T21:17:03.813Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39144",
+          "VendorIDs": [
+            "GHSA-j9h8-phrw-h4fh"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39144",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:4f6eb8a5f2581e36480fd22c3595f5f7abb9d6c46d541c0a7b6db454b8934d05",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of sun.tracing.*",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker has sufficient rights to execute commands of the host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-94",
+            "CWE-502",
+            "CWE-306"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H/E:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "http://packetstormsecurity.com/files/169859/VMware-NSX-Manager-XStream-Unauthenticated-Remote-Code-Execution.html",
+            "https://access.redhat.com/security/cve/CVE-2021-39144",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-j9h8-phrw-h4fh",
+            "https://linux.oracle.com/cve/CVE-2021-39144.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39144",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-39144",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39144",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39144.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.087Z",
+          "LastModifiedDate": "2026-06-17T04:03:09.313Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39145",
+          "VendorIDs": [
+            "GHSA-8jrj-525p-826v"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39145",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:6649bafa57ec5cae4a67f59bda6e59ee5b673efa2ab8527b1f4ec478df859179",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.jndi.ldap.LdapBindingEnumeration",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39145",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-8jrj-525p-826v",
+            "https://linux.oracle.com/cve/CVE-2021-39145.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39145",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39145",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39145.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.337Z",
+          "LastModifiedDate": "2026-10-07T20:17:06.043Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39146",
+          "VendorIDs": [
+            "GHSA-p8pq-r894-fm8f"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39146",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:993a20edb68ad761ac2a0efcc675b561edd132671a86be205de453afcbaa6268",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of javax.swing.UIDefaults$ProxyLazyValue",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39146",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-p8pq-r894-fm8f",
+            "https://linux.oracle.com/cve/CVE-2021-39146.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39146",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39146",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39146.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.443Z",
+          "LastModifiedDate": "2026-10-07T21:17:04.04Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39147",
+          "VendorIDs": [
+            "GHSA-h7v4-7xg3-hxcc"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39147",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:0cf7415c2606c7a68a51839208b412029302c28fe94585c572e3d0b5d245d2ad",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.jndi.ldap.LdapSearchEnumeration",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39147",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-h7v4-7xg3-hxcc",
+            "https://linux.oracle.com/cve/CVE-2021-39147.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39147",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39147",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39147.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.563Z",
+          "LastModifiedDate": "2026-10-07T21:17:04.27Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39148",
+          "VendorIDs": [
+            "GHSA-qrx8-8545-4wg2"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39148",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:c54440962f2ca9b3ce6bbb3be151cc6a097316ac2ed9cf51dc85ab22658c7460",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.jndi.toolkit.dir.ContextEnumerator",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39148",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-qrx8-8545-4wg2",
+            "https://linux.oracle.com/cve/CVE-2021-39148.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39148",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39148",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39148.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.677Z",
+          "LastModifiedDate": "2026-10-07T21:17:04.497Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39149",
+          "VendorIDs": [
+            "GHSA-3ccq-5vw3-2p6x"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39149",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:1423d6964fbf5ff5136f4ba8a0353bc31bbdf60409b79f97024cc5278566dd27",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.corba.*",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39149",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-3ccq-5vw3-2p6x",
+            "https://linux.oracle.com/cve/CVE-2021-39149.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39149",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39149",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39149.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.79Z",
+          "LastModifiedDate": "2026-10-07T20:17:07.337Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39150",
+          "VendorIDs": [
+            "GHSA-cxfm-5m4g-x7xp"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39150",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:50f4da9828fc00f9ac9b0147a2bbc4b9a2ef2b2c733e877c1ec2f5a66b6d3c7e",
+          "Title": "xstream: Server-side request forgery (SSRF) via unsafe deserialization of com.sun.xml.internal.ws.client.sei.*",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to request data from internal resources that are not publicly available only by manipulating the processed input stream with a Java runtime version 14 to 8. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the [Security Framework](https://x-stream.github.io/security.html#framework), you will have to use at least version 1.4.18.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-502",
+            "CWE-918"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39150",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-cxfm-5m4g-x7xp",
+            "https://linux.oracle.com/cve/CVE-2021-39150.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39150",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39150",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39150.html"
+          ],
+          "PublishedDate": "2021-08-23T19:15:12.803Z",
+          "LastModifiedDate": "2026-10-07T21:17:04.717Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39151",
+          "VendorIDs": [
+            "GHSA-hph2-m3g5-xxv4"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39151",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:9a988d22077dc7c7b3bdfcf15a2875f12399a12745c790ea1645684bdd3bb62d",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of com.sun.jndi.ldap.LdapBindingEnumeration",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39151",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-hph2-m3g5-xxv4",
+            "https://linux.oracle.com/cve/CVE-2021-39151.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39151",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39151",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39151.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:12.867Z",
+          "LastModifiedDate": "2026-10-07T21:17:04.947Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39152",
+          "VendorIDs": [
+            "GHSA-xw4p-crpj-vjx2"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39152",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:46e254ef4b6b15c22b9b87d965d94de8c1962ed820d0b1d8657d2ca9ecb82941",
+          "Title": "xstream: Server-side request forgery (SSRF) via unsafe deserialization of jdk.nashorn.internal.runtime.Source$URLData",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to request data from internal resources that are not publicly available only by manipulating the processed input stream with a Java runtime version 14 to 8. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the [Security Framework](https://x-stream.github.io/security.html#framework), you will have to use at least version 1.4.18.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-502",
+            "CWE-918"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39152",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-xw4p-crpj-vjx2",
+            "https://linux.oracle.com/cve/CVE-2021-39152.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39152",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39152",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39152.html"
+          ],
+          "PublishedDate": "2021-08-23T19:15:13.247Z",
+          "LastModifiedDate": "2026-10-07T21:17:05.177Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39153",
+          "VendorIDs": [
+            "GHSA-2q8x-2p7f-574v"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39153",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:f11e1c8800e941a6e391283e6319762aad6cb7a635d17d00ef0aa1b18b56f8b7",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of Xalan xsltc.trax.TemplatesImpl",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream, if using the version out of the box with Java runtime version 14 to 8 or with JavaFX installed. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39153",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-2q8x-2p7f-574v",
+            "https://linux.oracle.com/cve/CVE-2021-39153.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39153",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39153",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39153.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:13.043Z",
+          "LastModifiedDate": "2026-10-07T21:17:05.407Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39154",
+          "VendorIDs": [
+            "GHSA-6w62-hx7r-mw68"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39154",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:44963d48a3a84cedeb46d137738ff0537f1c7fe1b599e603504d341b1687d093",
+          "Title": "xstream: Arbitrary code execution via unsafe deserialization of javax.swing.UIDefaults$ProxyLazyValue",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.6
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6,
+              "V3Score": 8.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39154",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-6w62-hx7r-mw68",
+            "https://linux.oracle.com/cve/CVE-2021-39154.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39154",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39154",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39154.html"
+          ],
+          "PublishedDate": "2021-08-23T18:15:13.17Z",
+          "LastModifiedDate": "2026-10-07T20:17:07.57Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-43859",
+          "VendorIDs": [
+            "GHSA-rmr5-cpv2-vgjf"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.19",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-43859",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:5c1d4d3b13ed5f7cdddc1fb4a434818e77455cd087533faf29d20338cdaee22c",
+          "Title": "xstream: Injecting highly recursive collections or maps can cause a DoS",
+          "Description": "XStream is an open source java library to serialize objects to XML and back again. Versions prior to 1.4.19 may allow a remote attacker to allocate 100% CPU time on the target system depending on CPU type or parallel execution of such a payload resulting in a denial of service only by manipulating the processed input stream. XStream 1.4.19 monitors and accumulates the time it takes to add elements to collections and throws an exception if a set threshold is exceeded. Users are advised to upgrade as soon as possible. Users unable to upgrade may set the NO_REFERENCE mode to prevent recursion. See GHSA-rmr5-cpv2-vgjf for further details on a workaround if an upgrade is not possible.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-400"
+          ],
+          "VendorSeverity": {
+            "bitnami": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2022/02/09/1",
+            "https://access.redhat.com/security/cve/CVE-2021-43859",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/commit/e8e88621ba1c85ac3b8620337dd672e0c0c3a846",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-rmr5-cpv2-vgjf",
+            "https://lists.debian.org/debian-lts-announce/2022/02/msg00018.html",
+            "https://lists.debian.org/debian-lts-announce/2024/12/msg00023.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VACQYG356OHUTD5WQGAQ4L2TTFTAV3SJ",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VACQYG356OHUTD5WQGAQ4L2TTFTAV3SJ/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XODFRE2ZL64FICBJDOPWOLPTSSAI4U7X",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XODFRE2ZL64FICBJDOPWOLPTSSAI4U7X/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-43859",
+            "https://ubuntu.com/security/notices/USN-9625-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-43859",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-43859.html"
+          ],
+          "PublishedDate": "2022-02-01T12:15:08.08Z",
+          "LastModifiedDate": "2026-06-17T04:11:35.37Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2022-40151",
+          "VendorIDs": [
+            "GHSA-f8cc-g7j8-xxpm"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.20",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-40151",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:09472d77bcb6281733152ca060a68d53cde9a90474e9660a43a8d636af3f4999",
+          "Title": "xstream: Xstream to serialise XML data was vulnerable to Denial of Service attacks",
+          "Description": "Those using Xstream to seralize XML data may be vulnerable to Denial of Service attacks (DOS). If the parser is running on user supplied input, an attacker may supply content that causes the parser to crash by stackoverflow. This effect may support a denial of service attack.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-121",
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "amazon": 2,
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2022-40151",
+            "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=47367",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/issues/304",
+            "https://github.com/x-stream/xstream/issues/314",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-f8cc-g7j8-xxpm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-40151",
+            "https://www.cve.org/CVERecord?id=CVE-2022-40151",
+            "https://x-stream.github.io/CVE-2022-40151.html"
+          ],
+          "PublishedDate": "2022-09-16T10:15:09.817Z",
+          "LastModifiedDate": "2026-06-17T05:01:02.4Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2022-41966",
+          "VendorIDs": [
+            "GHSA-j563-grx4-pjpv"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.20",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-41966",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:2dfdde36abec3dbb0040119e2d070949f9b1cb1cfd29801a4d8032a5eec51050",
+          "Title": "xstream: Denial of Service by injecting recursive collections or maps based on element's hash values raising a stack overflow",
+          "Description": "XStream serializes Java objects to XML and back again. Versions prior to 1.4.20 may allow a remote attacker to terminate the application with a stack overflow error, resulting in a denial of service only via manipulation the processed input stream. The attack uses the hash code implementation for collections and maps to force recursive hash calculation causing a stack overflow. This issue is patched in version 1.4.20 which handles the stack overflow and raises an InputManipulationException instead. A potential workaround for users who only use HashMap or HashSet and whose XML refers these only as default map or set, is to change the default implementation of java.util.Map and java.util per the code example in the referenced advisory. However, this implies that your application does not care about the implementation of the map and all elements are comparable.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-120",
+            "CWE-121",
+            "CWE-502",
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+              "V3Score": 8.2
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2022-41966",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-j563-grx4-pjpv",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-41966",
+            "https://security.netapp.com/advisory/ntap-20230216-0005/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2022-41966",
+            "https://x-stream.github.io/CVE-2022-41966.html"
+          ],
+          "PublishedDate": "2022-12-28T00:15:14.237Z",
+          "LastModifiedDate": "2026-06-17T05:04:09.08Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-47072",
+          "VendorIDs": [
+            "GHSA-hfq9-hggm-c56q"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.21",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-47072",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:c41f0770236e82915d6573d192c7d2c54a7eab876fb71131ee29218d4d3563b9",
+          "Title": "com.thoughtworks.xstream: XStream is vulnerable to a Denial of Service attack due to stack overflow from a manipulated binary input stream",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. This vulnerability may allow a remote attacker to terminate the application with a stack overflow error resulting in a denial of service only by manipulating the processed input stream when XStream is configured to use the BinaryStreamDriver. XStream 1.4.21 has been patched to detect the manipulation in the binary input stream causing the the stack overflow and raises an InputManipulationException instead. Users are advised to upgrade. Users unable to upgrade may catch the StackOverflowError in the client code calling XStream if XStream is configured to use the BinaryStreamDriver.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-121",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P",
+              "V3Score": 7.5,
+              "V40Score": 7.7
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2024-47072",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/commit/bb838ce2269cac47433e31c77b2b236466e9f266",
+            "https://github.com/x-stream/xstream/commit/fdd9f7d3de0d7ccf2f9979bcd09fbf3e6a0c881a",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-hfq9-hggm-c56q",
+            "https://lists.debian.org/debian-lts-announce/2024/12/msg00023.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-47072",
+            "https://ubuntu.com/security/notices/USN-9625-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-47072",
+            "https://x-stream.github.io/CVE-2024-47072.html"
+          ],
+          "PublishedDate": "2024-11-08T00:15:14.937Z",
+          "LastModifiedDate": "2026-06-17T07:56:29.67Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2020-26258",
+          "VendorIDs": [
+            "GHSA-4cch-wxpw-8p28"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.15",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2020-26258",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:bdc080507d93df314512e27490a09710b29a75054b95b1c76dc29ad7b5655281",
+          "Title": "XStream: Server-Side Forgery Request vulnerability can be activated when unmarshalling",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.15, a Server-Side Forgery Request vulnerability can be activated when unmarshalling. The vulnerability may allow a remote attacker to request data from internal resources that are not publicly available only by manipulating the processed input stream. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.15. The reported vulnerability does not exist if running Java 15 or higher. No user is affected who followed the recommendation to setup XStream's Security Framework with a whitelist! Anyone relying on XStream's default blacklist can immediately switch to a whilelist for the allowed types to avoid the vulnerability. Users of XStream 1.4.14 or below who still want to use XStream default blacklist can use a workaround described in more detailed in the referenced advisories.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-918"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N",
+              "V3Score": 6.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 7.7
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+              "V3Score": 7.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2020-26258",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-4cch-wxpw-8p28",
+            "https://lists.apache.org/thread.html/r97993e3d78e1f5389b7b172ba9f308440830ce5f051ee62714a0aa34@%3Ccommits.struts.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00042.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2020-26258",
+            "https://security.netapp.com/advisory/ntap-20210409-0005",
+            "https://security.netapp.com/advisory/ntap-20210409-0005/",
+            "https://ubuntu.com/security/notices/USN-4714-1",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2020-26258",
+            "https://www.debian.org/security/2021/dsa-4828",
+            "https://x-stream.github.io/CVE-2020-26258.html"
+          ],
+          "PublishedDate": "2020-12-16T01:15:12.333Z",
+          "LastModifiedDate": "2026-10-07T19:17:17.51Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2020-26259",
+          "VendorIDs": [
+            "GHSA-jfvx-7wrx-43fh"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.15",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2020-26259",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:86a9e54870c5c029337c9c964b0f48db2b4962622538625aa8aa5a7edf6b6484",
+          "Title": "XStream: arbitrary file deletion on the local host when unmarshalling",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.15, is vulnerable to an Arbitrary File Deletion on the local host when unmarshalling. The vulnerability may allow a remote attacker to delete arbitrary know files on the host as log as the executing process has sufficient rights only by manipulating the processed input stream. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.15. The reported vulnerability does not exist running Java 15 or higher. No user is affected, who followed the recommendation to setup XStream's Security Framework with a whitelist! Anyone relying on XStream's default blacklist can immediately switch to a whilelist for the allowed types to avoid the vulnerability. Users of XStream 1.4.14 or below who still want to use XStream default blacklist can use a workaround described in more detailed in the referenced advisories.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-78"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2,
+            "nvd": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+              "V3Score": 6.8
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+              "V2Score": 6.4,
+              "V3Score": 6.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+              "V3Score": 6.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2020-26259",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-jfvx-7wrx-43fh",
+            "https://lists.apache.org/thread.html/r97993e3d78e1f5389b7b172ba9f308440830ce5f051ee62714a0aa34@%3Ccommits.struts.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2020/12/msg00042.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2020-26259",
+            "https://security.netapp.com/advisory/ntap-20210409-0005",
+            "https://security.netapp.com/advisory/ntap-20210409-0005/",
+            "https://ubuntu.com/security/notices/USN-4714-1",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2020-26259",
+            "https://www.debian.org/security/2021/dsa-4828",
+            "https://x-stream.github.io/CVE-2020-26259.html"
+          ],
+          "PublishedDate": "2020-12-16T01:15:12.413Z",
+          "LastModifiedDate": "2026-10-07T19:17:17.85Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21342",
+          "VendorIDs": [
+            "GHSA-hvv8-336g-rx3m"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21342",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:9ca84ce8b531169c8918fb93d4b74b2dec7c06dfc0ac6436ca91d7faf870ea03",
+          "Title": "XStream: SSRF via crafted input stream",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability where the processed stream at unmarshalling time contains type information to recreate the formerly written objects. XStream creates therefore new instances based on these type information. An attacker can manipulate the processed input stream and replace or inject objects, that result in a server-side forgery request. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-502",
+            "CWE-918"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "V3Score": 9.1
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "V2Score": 5.8,
+              "V3Score": 9.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "V3Score": 7.4
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21342",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-hvv8-336g-rx3m",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21342",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21342",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21342.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.49Z",
+          "LastModifiedDate": "2026-10-07T19:17:20.313Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21343",
+          "VendorIDs": [
+            "GHSA-74cv-f58x-f9wf"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21343",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:25795e17b4feb766b72a99187b2ba0365056d540864662fcc344ded2f6027754",
+          "Title": "XStream: arbitrary file deletion on the local host via crafted input stream",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability where the processed stream at unmarshalling time contains type information to recreate the formerly written objects. XStream creates therefore new instances based on these type information. An attacker can manipulate the processed input stream and replace or inject objects, that result in the deletion of a file on the local host. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-73",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "ghsa": 2,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 7.5
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:P/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21343",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-74cv-f58x-f9wf",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21343",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21343",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21343.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.6Z",
+          "LastModifiedDate": "2026-10-07T19:17:22.943Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21344",
+          "VendorIDs": [
+            "GHSA-59jw-jqf4-3wq3"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21344",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:4b8f96ddc2e21e64c9c4f19f830873c2350dee909e331bad35618765f997ee35",
+          "Title": "XStream: Unsafe deserizaliation of javax.sql.rowset.BaseRowSet",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+              "V3Score": 7.3
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21344",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-59jw-jqf4-3wq3",
+            "https://linux.oracle.com/cve/CVE-2021-21344.html",
+            "https://linux.oracle.com/errata/ELSA-2021-1354.html",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21344",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21344",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21344.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.677Z",
+          "LastModifiedDate": "2026-10-07T19:17:23.253Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21345",
+          "VendorIDs": [
+            "GHSA-hwpc-8xqv-jvj4"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21345",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:94be5f996572dc8b9d2f5ab875a229c28b2adbacc02b53da1b2c694d08169493",
+          "Title": "XStream: Unsafe deserizaliation of com.sun.corba.se.impl.activation.ServerTableEntry",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker who has sufficient rights to execute commands of the host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-94",
+            "CWE-502",
+            "CWE-78"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 10
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:N",
+              "V3Score": 5.8
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6.5,
+              "V3Score": 9.9
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.5
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21345",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-hwpc-8xqv-jvj4",
+            "https://linux.oracle.com/cve/CVE-2021-21345.html",
+            "https://linux.oracle.com/errata/ELSA-2021-1354.html",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21345",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21345",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpuApr2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21345.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.787Z",
+          "LastModifiedDate": "2026-10-07T19:17:23.537Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21346",
+          "VendorIDs": [
+            "GHSA-4hrm-m67v-5cxr"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21346",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:efd7a238c518da8cf684d34fec228a31fb0b4cbbfa39c8fd542b64991d6993fa",
+          "Title": "XStream: Unsafe deserizaliation of sun.swing.SwingLazyValue",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:N/I:H/A:N",
+              "V3Score": 6.1
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21346",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-4hrm-m67v-5cxr",
+            "https://linux.oracle.com/cve/CVE-2021-21346.html",
+            "https://linux.oracle.com/errata/ELSA-2021-1354.html",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21346",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21346",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21346.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:12.897Z",
+          "LastModifiedDate": "2026-10-07T19:17:23.823Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21347",
+          "VendorIDs": [
+            "GHSA-qpfq-ph7r-qv6f"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21347",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:dcbc995dba13b86386b7118bc8f7f2ad34414e161abb824c0ba9528e469862b3",
+          "Title": "XStream: Unsafe deserizaliation of com.sun.tools.javac.processing.JavacProcessingEnvironment NameProcessIterator",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:N/I:H/A:N",
+              "V3Score": 6.1
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21347",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-qpfq-ph7r-qv6f",
+            "https://linux.oracle.com/cve/CVE-2021-21347.html",
+            "https://linux.oracle.com/errata/ELSA-2021-1354.html",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21347",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21347",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21347.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:13.023Z",
+          "LastModifiedDate": "2026-10-07T19:17:24.117Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21348",
+          "VendorIDs": [
+            "GHSA-56p8-3fh9-4cvq"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21348",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:156687dd2bb8faab8fbef81a678ea5fc03f6df4651022b03addddd6852f86af9",
+          "Title": "XStream: ReDoS vulnerability",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to occupy a thread that consumes maximum CPU time and will never return. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-400",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "ghsa": 2,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 1
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:C",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 7.8,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21348",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-56p8-3fh9-4cvq",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21348",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21348",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21348.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:13.1Z",
+          "LastModifiedDate": "2026-10-07T19:17:24.39Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21349",
+          "VendorIDs": [
+            "GHSA-f6hm-88x3-mfjv"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21349",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:f6be01cb1294737f18b6ef88ce3d44f0cb03979f5c07e6cd3a901879dcdbb7c5",
+          "Title": "XStream: SSRF can be activated unmarshalling with XStream to access data streams from an arbitrary URL referencing a resource in an intranet or the local host",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to request data from internal resources that are not publicly available only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-502",
+            "CWE-918"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 3,
+            "ghsa": 2,
+            "nvd": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+              "V3Score": 8.6
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:N/I:H/A:N",
+              "V3Score": 6.1
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 8.6
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21349",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-f6hm-88x3-mfjv",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21349",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21349",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21349.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:13.193Z",
+          "LastModifiedDate": "2026-10-07T19:17:24.667Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21350",
+          "VendorIDs": [
+            "GHSA-43gc-mjxg-gvrq"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21350",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:f47dce102e6bafa0dc294d2b52061b613db30ea476c34bc4b26c523dd8074b82",
+          "Title": "XStream: Unsafe deserizaliation of com.sun.org.apache.bcel.internal.util.ClassLoader",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker to execute arbitrary code only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21350",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-43gc-mjxg-gvrq",
+            "https://linux.oracle.com/cve/CVE-2021-21350.html",
+            "https://linux.oracle.com/errata/ELSA-2021-1354.html",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21350",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21350",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21350.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:13.273Z",
+          "LastModifiedDate": "2026-10-07T19:17:24.94Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-21351",
+          "VendorIDs": [
+            "GHSA-hrcp-8f3q-4w2c"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.16",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-21351",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:f905dc9b9b5c1328bf315524d276ade64d9e0360f8326cc3c8d98978ae454af9",
+          "Title": "XStream: allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream",
+          "Description": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability may allow a remote attacker to load and execute arbitrary code from a remote host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-434",
+            "CWE-502"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "bitnami": 4,
+            "ghsa": 2,
+            "nvd": 4,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 9.1
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:N/I:H/A:N",
+              "V3Score": 5.4
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+              "V2Score": 6.5,
+              "V3Score": 9.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8
+            }
+          },
+          "References": [
+            "http://x-stream.github.io/changes.html#1.4.16",
+            "https://access.redhat.com/security/cve/CVE-2021-21351",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-hrcp-8f3q-4w2c",
+            "https://lists.apache.org/thread.html/r8244fd0831db894d5e89911ded9c72196d395a90ae655414d23ed0dd@%3Cusers.activemq.apache.org%3E",
+            "https://lists.apache.org/thread.html/r9ac71b047767205aa22e3a08cb33f3e0586de6b2fac48b425c6e16b0@%3Cdev.jmeter.apache.org%3E",
+            "https://lists.debian.org/debian-lts-announce/2021/04/msg00002.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-21351",
+            "https://security.netapp.com/advisory/ntap-20210430-0002",
+            "https://security.netapp.com/advisory/ntap-20210430-0002/",
+            "https://ubuntu.com/security/notices/USN-4943-1",
+            "https://ubuntu.com/security/notices/USN-6978-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-21351",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com//security-alerts/cpujul2021.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpuoct2021.html",
+            "https://x-stream.github.io/CVE-2021-21351.html",
+            "https://x-stream.github.io/security.html#workaround"
+          ],
+          "PublishedDate": "2021-03-23T00:15:13.367Z",
+          "LastModifiedDate": "2026-10-07T19:17:25.207Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2021-39140",
+          "VendorIDs": [
+            "GHSA-6wf9-jmg9-vxcc"
+          ],
+          "PkgID": "com.thoughtworks.xstream:xstream:1.4.5::b537da2d",
+          "PkgName": "com.thoughtworks.xstream:xstream",
+          "PkgIdentifier": {
+            "PURL": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+            "UID": "dc3ea5ffca1e5202"
+          },
+          "InstalledVersion": "1.4.5",
+          "FixedVersion": "1.4.18",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-39140",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory Maven",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+          },
+          "Fingerprint": "sha256:0c975fea6f9f54779b511adad78862d1a4f4201fed9b57fad0355411b7efc118",
+          "Title": "xstream: Infinite loop DoS via unsafe deserialization of sun.reflect.annotation.AnnotationInvocationHandler",
+          "Description": "XStream is a simple library to serialize objects to XML and back again. In affected versions this vulnerability may allow a remote attacker to allocate 100% CPU time on the target system depending on CPU type or parallel execution of such a payload resulting in a denial of service only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. XStream 1.4.18 uses no longer a blacklist by default, since it cannot be secured for general purpose.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-502",
+            "CWE-835"
+          ],
+          "VendorSeverity": {
+            "amazon": 3,
+            "ghsa": 2,
+            "nvd": 2,
+            "oracle-oval": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 6.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:S/C:N/I:N/A:C",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:N/A:H",
+              "V2Score": 6.3,
+              "V3Score": 6.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 6.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-39140",
+            "https://github.com/x-stream/xstream",
+            "https://github.com/x-stream/xstream/security/advisories/GHSA-6wf9-jmg9-vxcc",
+            "https://linux.oracle.com/cve/CVE-2021-39140.html",
+            "https://linux.oracle.com/errata/ELSA-2021-3956.html",
+            "https://lists.debian.org/debian-lts-announce/2021/09/msg00017.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/22KVR6B5IZP3BGQ3HPWIO2FWWCKT3DHP/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PVPHZA7VW2RRSDCOIPP2W6O5ND254TU7/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QGXIU3YDPG6OGTDHMBLAFN7BPBERXREB/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39140",
+            "https://security.netapp.com/advisory/ntap-20210923-0003",
+            "https://security.netapp.com/advisory/ntap-20210923-0003/",
+            "https://ubuntu.com/security/notices/USN-5946-1",
+            "https://www.cve.org/CVERecord?id=CVE-2021-39140",
+            "https://www.debian.org/security/2021/dsa-5004",
+            "https://www.oracle.com/security-alerts/cpuapr2022.html",
+            "https://www.oracle.com/security-alerts/cpujan2022.html",
+            "https://www.oracle.com/security-alerts/cpujul2022.html",
+            "https://x-stream.github.io/CVE-2021-39140.html"
+          ],
+          "PublishedDate": "2021-08-23T19:15:10.44Z",
+          "LastModifiedDate": "2026-10-07T21:17:03.583Z"
+        }
+      ]
+    }
+  ]
+}

@@ -11,54 +11,53 @@ import org.springframework.security.crypto.codec.Hex;
 
 public class EncDec {
 
-  // PoC: weak encoding method
-
-  private static final String SALT = RandomStringUtils.randomAlphabetic(10);
+  // [FIX CWE-565] Значення підписується HMAC-SHA256; підробити без ключа неможливо.
+  private static final byte[] KEY = resolveKey();
+  private static final java.util.Base64.Encoder B64 =
+      java.util.Base64.getUrlEncoder().withoutPadding();
+  private static final java.util.Base64.Decoder B64D = java.util.Base64.getUrlDecoder();
 
   private EncDec() {}
+
+  private static byte[] resolveKey() {
+    String env = System.getenv("WEBGOAT_COOKIE_KEY");
+    if (env != null && !env.isBlank()) {
+      return env.getBytes(StandardCharsets.UTF_8);
+    }
+    byte[] k = new byte[32];
+    new java.security.SecureRandom().nextBytes(k);
+    return k;
+  }
+
+  private static String hmac(String data) {
+    try {
+      javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+      mac.init(new javax.crypto.spec.SecretKeySpec(KEY, "HmacSHA256"));
+      return B64.encodeToString(mac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
+    } catch (java.security.GeneralSecurityException e) {
+      throw new IllegalStateException(e);
+    }
+  }
 
   public static String encode(final String value) {
     if (value == null) {
       return null;
     }
-
-    String encoded = value.toLowerCase() + SALT;
-    encoded = revert(encoded);
-    encoded = hexEncode(encoded);
-    return base64Encode(encoded);
+    String payload = B64.encodeToString(value.toLowerCase().getBytes(StandardCharsets.UTF_8));
+    return payload + "." + hmac(payload);
   }
 
   public static String decode(final String encodedValue) throws IllegalArgumentException {
     if (encodedValue == null) {
       return null;
     }
-
-    String decoded = base64Decode(encodedValue);
-    decoded = hexDecode(decoded);
-    decoded = revert(decoded);
-    return decoded.substring(0, decoded.length() - SALT.length());
-  }
-
-  private static String revert(final String value) {
-    return new StringBuilder(value).reverse().toString();
-  }
-
-  private static String hexEncode(final String value) {
-    char[] encoded = Hex.encode(value.getBytes(StandardCharsets.UTF_8));
-    return new String(encoded);
-  }
-
-  private static String hexDecode(final String value) {
-    byte[] decoded = Hex.decode(value);
-    return new String(decoded);
-  }
-
-  private static String base64Encode(final String value) {
-    return Base64.getEncoder().encodeToString(value.getBytes());
-  }
-
-  private static String base64Decode(final String value) {
-    byte[] decoded = Base64.getDecoder().decode(value.getBytes());
-    return new String(decoded);
+    String[] parts = encodedValue.split("\\.", 2);
+    if (parts.length != 2
+        || !java.security.MessageDigest.isEqual(
+            hmac(parts[0]).getBytes(StandardCharsets.UTF_8),
+            parts[1].getBytes(StandardCharsets.UTF_8))) {
+      throw new IllegalArgumentException("Невірний підпис cookie");
+    }
+    return new String(B64D.decode(parts[0]), StandardCharsets.UTF_8);
   }
 }
